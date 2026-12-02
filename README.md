@@ -1,0 +1,2 @@
+# BalanceTogether
+מערכת לניהול כספים
