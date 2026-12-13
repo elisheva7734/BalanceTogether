@@ -1,13 +1,15 @@
 import { ArrowLeftRight, Receipt, Scale, Users } from 'lucide-react'
+import { CreateGroupCard } from '@/components/CreateGroupCard'
 import { DevConfigNotice } from '@/components/DevConfigNotice'
 import { FeatureCard } from '@/components/FeatureCard'
+import { MyGroupsCard } from '@/components/MyGroupsCard'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 const features = [
   {
     icon: <Users className="size-5" />,
     title: 'קבוצות משותפות',
-    description: 'יוצרים קבוצה, משתפים קישור — וכל המשתתפים רואים את אותה תמונה.',
+    description: 'יוצרים קבוצה, משתפים קישור – וכל המשתתפים רואים את אותה תמונה.',
   },
   {
     icon: <Receipt className="size-5" />,
@@ -17,7 +19,7 @@ const features = [
   {
     icon: <ArrowLeftRight className="size-5" />,
     title: 'התחשבנות פשוטה',
-    description: 'מינימום העברות, דיווח על תשלום ואישור קבלה — בלי ויכוחים.',
+    description: 'מינימום העברות, דיווח על תשלום ואישור קבלה – בלי ויכוחים.',
   },
 ]
 
@@ -26,32 +28,27 @@ export function WelcomePage() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Decorative background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[32rem] bg-[radial-gradient(ellipse_at_top,var(--color-brand-100),transparent_65%)]"
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24 sm:pb-16">
-        <span className="mx-auto mb-8 inline-flex size-16 items-center justify-center rounded-2xl bg-brand-700 text-white shadow-lg shadow-brand-700/25 sm:size-20">
-          <Scale className="size-8 sm:size-10" aria-hidden="true" />
+      <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 text-center sm:px-6 sm:pt-20">
+        <span className="mx-auto mb-6 inline-flex size-16 items-center justify-center rounded-2xl bg-brand-700 text-white shadow-lg shadow-brand-700/25">
+          <Scale className="size-8" aria-hidden="true" />
         </span>
-
-        <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">ביחד באיזון</h1>
-        <p lang="en" dir="ltr" className="mt-3 text-xl font-semibold text-brand-700 sm:text-2xl">
-          Together in Balance
-        </p>
-
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-muted sm:text-xl">
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">ביחד באיזון</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-muted sm:text-xl">
           הוצאות משותפות. יתרות ברורות. התחשבנות פשוטה.
         </p>
-        <p lang="en" dir="ltr" className="mx-auto mt-1 max-w-2xl text-base text-ink-muted/80">
-          Shared Expenses. Clear Balances. Simple Settlements.
-        </p>
-
-        <div className="mt-8">
+        <div className="mt-6">
           <DevConfigNotice />
         </div>
+      </section>
+
+      <section className="mx-auto grid max-w-4xl gap-6 px-4 pb-12 sm:px-6 md:grid-cols-2 md:items-start">
+        <CreateGroupCard />
+        <MyGroupsCard />
       </section>
 
       <section aria-label="מה במערכת" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">

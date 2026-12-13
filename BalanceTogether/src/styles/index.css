@@ -54,6 +54,20 @@
   }
 }
 
+/* ---------- Print / "Save as PDF" ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
 /* ---------- Utilities ---------- */
 /* Numbers & amounts always render left-to-right with even digit widths */
 @utility num {
