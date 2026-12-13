@@ -1,8 +1,9 @@
-
 {
   "name": "balancetogether",
   "compatibility_date": "2026-12-13",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Client-side routes (/g, /g/reports) are served index.html instead of a 404.
+    "not_found_handling": "single-page-application"
   }
 }
